@@ -217,12 +217,12 @@ body{background:var(--ink);color:var(--paper);font-family:var(--font-body);font-
 <script>
 (function(){
 "use strict";
-var PW="koine";
+var PW="entretraditionetmodernité";
 var gate=document.getElementById('gate');
 try{ if(sessionStorage.getItem('jp_ok')==='1') gate.style.display='none'; }catch(e){}
 document.getElementById('gateForm').addEventListener('submit',function(ev){
   ev.preventDefault();
-  if(document.getElementById('pw').value.trim().toLowerCase()===PW){
+  if(document.getElementById('pw').value.trim().toLowerCase().normalize('NFC')===PW){
     gate.style.display='none';
     try{ sessionStorage.setItem('jp_ok','1'); }catch(e){}
     startMus();
